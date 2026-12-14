@@ -20,7 +20,6 @@ interface CanvasStudioProps {
   onSelectSlot: (slot: 'star' | 'pro' | 'poster') => void;
   isCollapsed?: boolean;
   onToggleCollapse?: () => void;
-  onOpenNotice?: () => void;
 }
 
 export const CanvasStudio: React.FC<CanvasStudioProps> = ({
@@ -28,7 +27,6 @@ export const CanvasStudio: React.FC<CanvasStudioProps> = ({
   onSelectSlot,
   isCollapsed: controlledIsCollapsed,
   onToggleCollapse,
-  onOpenNotice,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
@@ -225,9 +223,9 @@ export const CanvasStudio: React.FC<CanvasStudioProps> = ({
     return (
       <div className="bg-[#110d24] rounded-2xl border border-purple-500/20 shadow-xl px-3 py-2 flex items-center justify-between transition-all duration-200 shrink-0">
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-950/50 border border-emerald-500/40 text-xs text-emerald-300 select-none">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-            <span className="font-semibold tracking-wide">Service: Active</span>
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-950/50 border border-amber-500/40 text-xs text-amber-300 select-none">
+            <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+            <span className="font-semibold tracking-wide">Service: Maintenance</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="text-xs font-righteous text-purple-200">Canvas Preview</span>
@@ -252,10 +250,10 @@ export const CanvasStudio: React.FC<CanvasStudioProps> = ({
       {/* Top Studio Control Bar */}
       <div className="px-2.5 py-1.5 bg-[#171230] border-b border-purple-500/20 flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div className="flex items-center flex-wrap gap-2 min-w-0 flex-1">
-          {/* Service: Active Badge (non-clickable) */}
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-950/50 border border-emerald-500/40 text-[11px] text-emerald-300 whitespace-nowrap select-none shrink-0">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-            <span className="font-semibold tracking-wide">Service: Active</span>
+          {/* Service: Maintenance Badge (non-clickable) */}
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-950/50 border border-amber-500/40 text-[11px] text-amber-300 whitespace-nowrap select-none shrink-0">
+            <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+            <span className="font-semibold tracking-wide">Service: Maintenance</span>
           </div>
 
           {/* Preset Buttons (Fit, 50%, 75%, 100%) */}

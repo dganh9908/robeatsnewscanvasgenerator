@@ -13,7 +13,7 @@ export const resolveAssetUrl = (path: string): string => {
   return `${cleanBase}${cleanPath}`;
 };
 
-export const DEFAULT_BACKGROUND_URL = resolveAssetUrl('assets/aistudio/WeeklyMission__5__7e00c34b.png');
+export const DEFAULT_BACKGROUND_URL = resolveAssetUrl('assets/aistudio/WeeklyMission_Weekly_v7.png');
 
 export const TEMPLATE_METRICS = {
   width: 1920,

@@ -3,6 +3,48 @@ import { SongItem } from '../types';
 import { Search, X, Music, RefreshCw, ExternalLink, Check } from 'lucide-react';
 import { getElementImageUrl, getElementFallbackUrl } from '../utils/elementAssets';
 
+const isValidCoverUrl = (url?: string): boolean => {
+  if (!url) return false;
+  const trimmed = url.trim();
+  if (!trimmed || trimmed === '-' || trimmed.toLowerCase() === 'none' || trimmed.toLowerCase() === 'n/a') {
+    return false;
+  }
+  return /^(https?:\/\/|data:image\/|\/)/i.test(trimmed);
+};
+
+const SongCoverThumbnail: React.FC<{ url?: string; title: string }> = ({ url, title }) => {
+  const [fallbackStep, setFallbackStep] = useState<0 | 1 | 2 | 3>(0);
+
+  if (!isValidCoverUrl(url) || fallbackStep === 3) return null;
+
+  const trimmed = url!.trim();
+  const src =
+    fallbackStep === 0
+      ? trimmed
+      : fallbackStep === 1
+        ? `/api/proxy-image?url=${encodeURIComponent(trimmed)}`
+        : `https://images.weserv.nl/?url=${encodeURIComponent(trimmed)}`;
+
+  return (
+    <div className="w-14 h-14 shrink-0 overflow-hidden border border-purple-500/35 bg-[#100c22] shadow-sm">
+      <img
+        src={src}
+        alt={`${title} cover`}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={() => {
+          if (trimmed.startsWith('http') && fallbackStep < 2) {
+            setFallbackStep((prev) => (prev + 1) as 1 | 2);
+          } else {
+            setFallbackStep(3);
+          }
+        }}
+        className="w-full h-full object-cover block"
+      />
+    </div>
+  );
+};
+
 interface SongCatalogModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -204,48 +246,52 @@ export const SongCatalogModal: React.FC<SongCatalogModalProps> = ({
                   key={song.id}
                   className="bg-[#1b1537] hover:bg-[#231b46] border border-purple-500/20 hover:border-pink-500/40 rounded-xl p-3 flex items-center justify-between gap-3 transition group"
                 >
-                  <div className="min-w-0 flex-1">
-                    <h4 className="font-righteous text-white text-sm sm:text-base truncate group-hover:text-yellow-300 transition">
-                      {song.title}
-                    </h4>
-                    <p className="text-xs text-purple-300 truncate font-sans">
-                      {song.artist}
-                    </p>
+                  <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                    <SongCoverThumbnail key={song.coverArtUrl} url={song.coverArtUrl} title={song.title} />
 
-                    <div className="flex items-center gap-1.5 mt-2 flex-wrap text-[10px]">
-                      {song.difficultyEasy !== '-' && (
-                        <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold">
-                          Easy {song.difficultyEasy}
-                        </span>
-                      )}
-                      {song.difficultyNormal !== '-' && (
-                        <span className="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 font-semibold">
-                          Normal {song.difficultyNormal}
-                        </span>
-                      )}
-                      {song.difficultyHard !== '-' && (
-                        <span className="px-1.5 py-0.5 rounded bg-pink-500/20 text-pink-300 border border-pink-500/30 font-semibold">
-                          Hard {song.difficultyHard}
-                        </span>
-                      )}
-                      {song.element && (
-                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                          {getElementImageUrl(song.element) && (
-                            <img
-                              src={getElementImageUrl(song.element)}
-                              alt={song.element}
-                              onError={(e) => {
-                                const fallback = getElementFallbackUrl(song.element);
-                                if (fallback && e.currentTarget.src !== fallback) {
-                                  e.currentTarget.src = fallback;
-                                }
-                              }}
-                              className="w-3.5 h-3.5 object-contain shrink-0"
-                            />
-                          )}
-                          <span>{song.element}</span>
-                        </span>
-                      )}
+                    <div className="min-w-0 flex-1">
+                      <h4 className="font-righteous text-white text-sm sm:text-base truncate group-hover:text-yellow-300 transition">
+                        {song.title}
+                      </h4>
+                      <p className="text-xs text-purple-300 truncate font-sans">
+                        {song.artist}
+                      </p>
+
+                      <div className="flex items-center gap-1.5 mt-2 flex-wrap text-[10px]">
+                        {song.difficultyEasy !== '-' && (
+                          <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold">
+                            Easy {song.difficultyEasy}
+                          </span>
+                        )}
+                        {song.difficultyNormal !== '-' && (
+                          <span className="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 font-semibold">
+                            Normal {song.difficultyNormal}
+                          </span>
+                        )}
+                        {song.difficultyHard !== '-' && (
+                          <span className="px-1.5 py-0.5 rounded bg-pink-500/20 text-pink-300 border border-pink-500/30 font-semibold">
+                            Hard {song.difficultyHard}
+                          </span>
+                        )}
+                        {song.element && (
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                            {getElementImageUrl(song.element) && (
+                              <img
+                                src={getElementImageUrl(song.element)}
+                                alt={song.element}
+                                onError={(e) => {
+                                  const fallback = getElementFallbackUrl(song.element);
+                                  if (fallback && e.currentTarget.src !== fallback) {
+                                    e.currentTarget.src = fallback;
+                                  }
+                                }}
+                                className="w-3.5 h-3.5 object-contain shrink-0"
+                              />
+                            )}
+                            <span>{song.element}</span>
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
 

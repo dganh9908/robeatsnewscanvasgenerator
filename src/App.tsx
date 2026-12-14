@@ -18,14 +18,11 @@ import {
 import { PosterAndStyleEditor, PosterStyleAndPositionDock } from './components/PosterAndStyleEditor';
 import { SongCatalogModal } from './components/SongCatalogModal';
 import { SheetSettingsModal } from './components/SheetSettingsModal';
-import { UpdateNoticeModal } from './components/UpdateNoticeModal';
 import {
-  renderBannerToCanvas,
-  downloadCanvasImage,
   DEFAULT_BACKGROUND_URL,
 } from './utils/canvasRenderer';
 import { normalizeElementKey } from './utils/elementAssets';
-import { Download } from 'lucide-react';
+import { Lock } from 'lucide-react';
 
 const createDefaultLeaderboardSlot = (): LeaderboardSlotConfig => ({
   coverImage: '',
@@ -247,7 +244,6 @@ export default function App() {
   const [songs, setSongs] = useState<SongItem[]>([]);
   const [isCatalogOpen, setIsCatalogOpen] = useState(false);
   const [isSheetSettingsOpen, setIsSheetSettingsOpen] = useState(false);
-  const [isNoticeOpen, setIsNoticeOpen] = useState(false);
 
   const [syncState, setSyncState] = useState<SheetSyncState>({
     sheetUrl: DEFAULT_SHEET_URL,
@@ -449,18 +445,6 @@ export default function App() {
     }
   };
 
-  // Direct export trigger from navbar or buttons
-  const handleExport = async (scale: 1 | 1.3333 | 2) => {
-    const exportCanvas = document.createElement('canvas');
-    await renderBannerToCanvas(exportCanvas, config, scale);
-
-    const resLabel = scale === 2 ? '4k' : scale === 1.3333 ? '2k' : '1080p';
-    const cleanPoster = (config.poster || 'card').replace(/[^a-z0-9_-]/gi, '_');
-    const filename = `mission_${cleanPoster}_${resLabel}.png`;
-
-    await downloadCanvasImage(exportCanvas, filename, 'image/png');
-  };
-
   const activeLeaderboardSlot =
     config.leaderboardSlots[activeLeaderboardIndex] || config.leaderboardSlots[0];
 
@@ -474,7 +458,6 @@ export default function App() {
         onSync={() => loadSongsData(syncState.sheetUrl)}
         onOpenSheetSettings={() => setIsSheetSettingsOpen(true)}
         onOpenCatalog={() => setIsCatalogOpen(true)}
-        onOpenUpdateLog={() => setIsNoticeOpen(true)}
       />
 
       {/* Main Workspace Layout — Full-viewport desktop studio without page scroll */}
@@ -629,45 +612,60 @@ export default function App() {
             )}
           </div>
 
-          {/* Quick Action Footer with Save 1080p, 2K, 4K */}
-          <div className="p-2.5 bg-[#171233] border-t border-purple-500/20 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 shrink-0">
-            <button
-              onClick={() => setIsCatalogOpen(true)}
-              className="py-2 px-3 rounded-xl bg-purple-900/40 hover:bg-purple-900/70 border border-purple-500/30 text-purple-200 text-xs font-righteous flex items-center justify-center transition cursor-pointer whitespace-nowrap"
-            >
-              <span>Song List</span>
-            </button>
-
-            <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-righteous text-purple-300 uppercase px-1 hidden sm:inline">
-                Save:
+          {/* Quick Action Footer with Temporarily Locked Image Save */}
+          <div className="p-2.5 bg-[#171233] border-t border-purple-500/20 flex flex-col gap-2 shrink-0">
+            <div className="flex items-start gap-2 px-2.5 py-2 rounded-xl bg-amber-950/40 border border-amber-500/35 text-[11px] text-amber-200 leading-snug">
+              <Lock className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+              <span>
+                i&apos;m currently updating the song database, so this feature will be temporarily unavailable, i will open it again soon
               </span>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
               <button
-                onClick={() => handleExport(1)}
-                className="flex-1 sm:flex-none py-2 px-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white text-xs font-righteous flex items-center justify-center gap-1 shadow-md shadow-pink-600/25 transition cursor-pointer whitespace-nowrap"
-                title="Save 1080p Full HD (1920×1080)"
+                onClick={() => setIsCatalogOpen(true)}
+                className="py-2 px-3 rounded-xl bg-purple-900/40 hover:bg-purple-900/70 border border-purple-500/30 text-purple-200 text-xs font-righteous flex items-center justify-center transition cursor-pointer whitespace-nowrap"
               >
-                <Download className="w-3.5 h-3.5" />
-                <span>Save 1080p</span>
+                <span>Song List</span>
               </button>
 
-              <button
-                onClick={() => handleExport(1.3333)}
-                className="flex-1 sm:flex-none py-2 px-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-yellow-300 text-xs font-righteous flex items-center justify-center gap-1 shadow-md shadow-purple-600/25 transition cursor-pointer whitespace-nowrap"
-                title="Save 2K QHD (2560×1440)"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>2K</span>
-              </button>
+              <div className="flex items-center gap-1.5">
+                <span className="text-[10px] font-righteous text-purple-400 uppercase px-1 hidden sm:inline">
+                  Save:
+                </span>
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  className="flex-1 sm:flex-none py-2 px-2.5 rounded-xl bg-slate-800/70 border border-slate-600/40 text-slate-400 text-xs font-righteous flex items-center justify-center gap-1 opacity-65 cursor-not-allowed whitespace-nowrap"
+                  title="i'm currently updating the song database, so this feature will be temporarily unavailable, i will open it again soon"
+                >
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>Save 1080p</span>
+                </button>
 
-              <button
-                onClick={() => handleExport(2)}
-                className="flex-1 sm:flex-none py-2 px-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:from-fuchsia-500 hover:to-pink-500 text-white text-xs font-righteous flex items-center justify-center gap-1 shadow-md shadow-fuchsia-600/25 transition cursor-pointer whitespace-nowrap"
-                title="Save 4K Ultra HD (3840×2160)"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>4K</span>
-              </button>
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  className="flex-1 sm:flex-none py-2 px-2.5 rounded-xl bg-slate-800/70 border border-slate-600/40 text-slate-400 text-xs font-righteous flex items-center justify-center gap-1 opacity-65 cursor-not-allowed whitespace-nowrap"
+                  title="i'm currently updating the song database, so this feature will be temporarily unavailable, i will open it again soon"
+                >
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>2K</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  className="flex-1 sm:flex-none py-2 px-2.5 rounded-xl bg-slate-800/70 border border-slate-600/40 text-slate-400 text-xs font-righteous flex items-center justify-center gap-1 opacity-65 cursor-not-allowed whitespace-nowrap"
+                  title="i'm currently updating the song database, so this feature will be temporarily unavailable, i will open it again soon"
+                >
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>4K</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -694,12 +692,6 @@ export default function App() {
         onUpdateSheetUrl={async (newUrl) => {
           await loadSongsData(newUrl);
         }}
-      />
-
-      {/* Website Maintenance & Update Notice Popup */}
-      <UpdateNoticeModal
-        isOpen={isNoticeOpen}
-        onClose={() => setIsNoticeOpen(false)}
       />
     </div>
   );

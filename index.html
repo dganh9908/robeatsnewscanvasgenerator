@@ -3,12 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RoBeats! News Hub - Weekly Missions</title>
-    <meta name="description" content="RoBeats! News Hub Weekly Missions card generator with custom covers, multiline titles, scores, and poster credits." />
-    <meta property="og:title" content="RoBeats! News Hub - Weekly Missions" />
-    <meta property="og:description" content="RoBeats! News Hub Weekly Missions card generator with custom covers, multiline titles, scores, and poster credits." />
+    <script>
+      (function () {
+        try {
+          var desc = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (desc && desc.get && !desc.set && desc.configurable) {
+            Object.defineProperty(window, 'fetch', {
+              get: desc.get,
+              set: function () {},
+              configurable: true,
+              enumerable: desc.enumerable,
+            });
+          }
+        } catch (e) {}
+        window.addEventListener(
+          'error',
+          function (e) {
+            if (e && e.filename && e.filename.indexOf('chrome-extension://') === 0) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <title>RoBeats!News Hub - Weekly Missions</title>
+    <meta name="description" content="RoBeats!News Hub for RoBeats!News Staff" />
+    <meta property="og:title" content="RoBeats!News Hub - Weekly Missions" />
+    <meta property="og:description" content="RoBeats!News Hub for RoBeats!News Staff" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RoBeats!News Hub - Weekly Missions" />
+    <meta name="twitter:description" content="RoBeats!News Hub for RoBeats!News Staff" />
     <!-- Google Fonts: Righteous (Required), Plus Jakarta Sans, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

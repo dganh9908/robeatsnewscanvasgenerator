@@ -13,7 +13,6 @@ interface NavbarProps {
   onSync: () => Promise<void>;
   onOpenSheetSettings: () => void;
   onOpenCatalog: () => void;
-  onOpenUpdateLog: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -21,7 +20,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onSync,
   onOpenSheetSettings,
   onOpenCatalog,
-  onOpenUpdateLog,
 }) => {
   return (
     <header className="bg-[#140f29]/90 backdrop-blur-md border-b border-purple-500/20 sticky top-0 z-30 px-3 sm:px-4 py-2 shrink-0">
@@ -34,7 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="w-7 h-7 sm:w-8 sm:h-8 object-contain drop-shadow shrink-0"
           />
           <h1 className="font-righteous text-base sm:text-lg text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-pink-400 to-purple-300 tracking-wide whitespace-nowrap">
-            RoBeats! News Hub
+            RoBeats!News Hub
           </h1>
           <span className="px-2 py-0.5 text-[11px] font-righteous bg-pink-500/20 text-pink-300 rounded-md border border-pink-500/30 whitespace-nowrap shrink-0">
             for STAFF
@@ -86,13 +84,25 @@ export const Navbar: React.FC<NavbarProps> = ({
             <RefreshCw className={`w-4 h-4 ${syncState.isLoading ? 'animate-spin text-pink-400' : ''}`} />
           </button>
 
-          {/* Update Log button next to Song List */}
-          <button
-            onClick={onOpenUpdateLog}
-            className="flex items-center justify-center px-3.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 text-amber-200 text-xs font-righteous transition cursor-pointer whitespace-nowrap"
-          >
-            <span>Update Log</span>
-          </button>
+          {/* Simple Mode button (temporarily disabled with hover tooltip) */}
+          <div className="relative group">
+            <button
+              type="button"
+              aria-disabled="true"
+              tabIndex={-1}
+              onClick={(e) => e.preventDefault()}
+              title="This is a simpler feature, not as complex as the current interface"
+              className="flex items-center justify-center px-3.5 py-1.5 rounded-xl bg-slate-800/60 border border-slate-600/40 text-slate-400 text-xs font-righteous opacity-70 cursor-not-allowed select-none whitespace-nowrap"
+            >
+              <span>Simple Mode</span>
+            </button>
+            <div
+              role="tooltip"
+              className="pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-150 absolute right-0 top-full mt-2 w-64 px-3 py-2 rounded-xl bg-[#1b1538] border border-purple-500/40 shadow-2xl text-[11px] text-purple-100 leading-relaxed z-50"
+            >
+              This is a simpler feature, not as complex as the current interface
+            </div>
+          </div>
 
           {/* Song List button */}
           <button

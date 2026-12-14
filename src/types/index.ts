@@ -69,7 +69,7 @@ export interface LeaderboardSlotConfig {
 }
 
 export interface BannerConfig {
-  backgroundUrl: string; // Default: /assets/aistudio/WeeklyMission__5__7e00c34b.png
+  backgroundUrl: string; // Default: /assets/aistudio/WeeklyMission_Weekly_v7.png
   category: string; // "Weekly Missions & Leaderboard"
   starSlot: SlotConfig;
   proSlot: SlotConfig;
